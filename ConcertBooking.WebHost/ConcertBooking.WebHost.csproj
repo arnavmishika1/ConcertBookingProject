@@ -19,9 +19,4 @@
     <ProjectReference Include="..\ConcertBooking.Repositories\ConcertBooking.Repositories.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="ViewModels\ArtistViewModels\" />
-    <Folder Include="ViewModels\ConcertViewModels\" />
-  </ItemGroup>
-
 </Project>

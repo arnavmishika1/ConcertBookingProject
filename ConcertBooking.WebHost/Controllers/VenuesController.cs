@@ -1,6 +1,6 @@
 ﻿using ConcertBooking.Entities;
 using ConcertBooking.Repositories.Interfaces;
-using ConcertBooking.WebHost.ViewModels.VenueViewModels;
+using ConcertBooking.WebHost.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 

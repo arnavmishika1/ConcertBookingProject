@@ -47,6 +47,30 @@ namespace ConcertBooking.WebHost.Migrations
                     b.ToTable("Artists");
                 });
 
+            modelBuilder.Entity("ConcertBooking.Entities.Booking", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("BookingDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ConcertId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConcertId");
+
+                    b.ToTable("Bookings");
+                });
+
             modelBuilder.Entity("ConcertBooking.Entities.Concert", b =>
                 {
                     b.Property<int>("Id")
@@ -62,7 +86,9 @@ namespace ConcertBooking.WebHost.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
-                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
@@ -79,6 +105,35 @@ namespace ConcertBooking.WebHost.Migrations
                     b.HasIndex("VenueId");
 
                     b.ToTable("Concerts");
+                });
+
+            modelBuilder.Entity("ConcertBooking.Entities.Ticket", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("BookingId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ConcertId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsBooked")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("SeatNumber")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookingId");
+
+                    b.HasIndex("ConcertId");
+
+                    b.ToTable("Tickets");
                 });
 
             modelBuilder.Entity("ConcertBooking.Entities.Venue", b =>
@@ -105,6 +160,17 @@ namespace ConcertBooking.WebHost.Migrations
                     b.ToTable("Venues");
                 });
 
+            modelBuilder.Entity("ConcertBooking.Entities.Booking", b =>
+                {
+                    b.HasOne("ConcertBooking.Entities.Concert", "Concert")
+                        .WithMany()
+                        .HasForeignKey("ConcertId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Concert");
+                });
+
             modelBuilder.Entity("ConcertBooking.Entities.Concert", b =>
                 {
                     b.HasOne("ConcertBooking.Entities.Artist", "Artist")
@@ -124,9 +190,31 @@ namespace ConcertBooking.WebHost.Migrations
                     b.Navigation("Venue");
                 });
 
+            modelBuilder.Entity("ConcertBooking.Entities.Ticket", b =>
+                {
+                    b.HasOne("ConcertBooking.Entities.Booking", "Booking")
+                        .WithMany("Tickets")
+                        .HasForeignKey("BookingId");
+
+                    b.HasOne("ConcertBooking.Entities.Concert", "Concert")
+                        .WithMany()
+                        .HasForeignKey("ConcertId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+
+                    b.Navigation("Concert");
+                });
+
             modelBuilder.Entity("ConcertBooking.Entities.Artist", b =>
                 {
                     b.Navigation("Concerts");
+                });
+
+            modelBuilder.Entity("ConcertBooking.Entities.Booking", b =>
+                {
+                    b.Navigation("Tickets");
                 });
 
             modelBuilder.Entity("ConcertBooking.Entities.Venue", b =>

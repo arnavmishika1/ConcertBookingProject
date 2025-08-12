@@ -33,12 +33,14 @@ namespace ConcertBooking.Repositories.Implementations
 
         public async Task<IEnumerable<Concert>> GetAll()
         {
-            return await _context.Concerts.ToListAsync();
+            return await _context.Concerts.Include(x => x.Venue)
+                .Include(y => y.Artist).ToListAsync();
         }
 
         public async Task<Concert> GetById(int id)
         {
-            return await _context.Concerts.FirstOrDefaultAsync(x => x.Id == id);
+            return await _context.Concerts.Include(x => x.Artist)
+                .Include(x => x.Venue).FirstOrDefaultAsync(x => x.Id == id);
         }
     }
 }

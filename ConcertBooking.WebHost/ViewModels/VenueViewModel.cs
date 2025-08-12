@@ -1,4 +1,4 @@
-﻿namespace ConcertBooking.WebHost.ViewModels.VenueViewModels
+﻿namespace ConcertBooking.WebHost.ViewModels
 {
     public class VenueViewModel
     {

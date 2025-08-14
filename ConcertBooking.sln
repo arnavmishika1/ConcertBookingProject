@@ -1,13 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36221.1 d17.14
+VisualStudioVersion = 17.14.36221.1
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConcertBooking.Entities", "ConcertBooking.Entities\ConcertBooking.Entities.csproj", "{44D864F4-A437-4B15-B25D-A4F587F5FF3E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConcertBooking.Repositories", "ConcertBooking.Repositories\ConcertBooking.Repositories.csproj", "{70C06BEC-05A9-4443-B6B0-D43F4618636B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConcertBooking.WebHost", "ConcertBooking.WebHost\ConcertBooking.WebHost.csproj", "{F71DE594-3423-4394-8D37-876BB2E3E020}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConcertBooking.Infrastructure", "ConcertBooking.Infrastructure\ConcertBooking.Infrastructure.csproj", "{62BEE6A3-D82E-47D9-A0A9-8F3ACECEE313}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,6 +29,10 @@ Global
 		{F71DE594-3423-4394-8D37-876BB2E3E020}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F71DE594-3423-4394-8D37-876BB2E3E020}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F71DE594-3423-4394-8D37-876BB2E3E020}.Release|Any CPU.Build.0 = Release|Any CPU
+		{62BEE6A3-D82E-47D9-A0A9-8F3ACECEE313}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{62BEE6A3-D82E-47D9-A0A9-8F3ACECEE313}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{62BEE6A3-D82E-47D9-A0A9-8F3ACECEE313}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{62BEE6A3-D82E-47D9-A0A9-8F3ACECEE313}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

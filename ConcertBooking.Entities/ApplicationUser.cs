@@ -26,6 +26,9 @@ using System.Threading.Tasks;
 // UserManager Class: Provides methods to manage users like creating user, deleting user, updating user, etc.
 // Store user data in database, get user data from database and add/assign role to user
 
+
+// IdentityRole: It has Two properties - Id and Name
+
 namespace ConcertBooking.Entities
 {
     public class ApplicationUser : IdentityUser

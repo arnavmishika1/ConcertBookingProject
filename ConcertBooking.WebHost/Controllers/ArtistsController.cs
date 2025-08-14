@@ -1,11 +1,13 @@
 ﻿using ConcertBooking.Entities;
 using ConcertBooking.Repositories.Interfaces;
 using ConcertBooking.WebHost.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
 namespace ConcertBooking.WebHost.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class ArtistsController : Controller
     {
         private readonly IArtistRepo _artistRepo;

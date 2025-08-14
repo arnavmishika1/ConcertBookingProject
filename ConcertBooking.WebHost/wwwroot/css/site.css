@@ -20,3 +20,11 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+.colorBlack {
+    color: black !important;
+}
+
+    /*.colorBlack h2 {
+        color: white
+    }*/

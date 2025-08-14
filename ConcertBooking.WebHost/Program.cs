@@ -1,3 +1,4 @@
+using ConcertBooking.Entities;
 using ConcertBooking.Repositories;
 using ConcertBooking.Repositories.Implementations;
 using ConcertBooking.Repositories.Interfaces;
@@ -9,6 +10,10 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultString"),
 b => b.MigrationsAssembly("ConcertBooking.WebHost")));
 
+builder.Services.AddDefaultIdentity<ApplicationUser>
+    (options => options.SignIn.RequireConfirmedAccount = true)
+    .AddEntityFrameworkStores<ApplicationDbContext>();
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
@@ -19,6 +24,7 @@ builder.Services.AddScoped<IUtilityRepo, UtilityRepo>();
 builder.Services.AddScoped<ITicketRepo, TicketRepo>();
 
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
+builder.Services.AddRazorPages();
 
 // modern approach
 //builder.Services.AddHttpContextAccessor();  // Preferred way
@@ -43,5 +49,7 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.MapRazorPages();
 
 app.Run();

@@ -29,6 +29,9 @@ using System.Threading.Tasks;
 
 // IdentityRole: It has Two properties - Id and Name
 
+// Claim: Peace of information of user
+// ClaimsIdentity: List of claims List<Claim>
+
 namespace ConcertBooking.Entities
 {
     public class ApplicationUser : IdentityUser

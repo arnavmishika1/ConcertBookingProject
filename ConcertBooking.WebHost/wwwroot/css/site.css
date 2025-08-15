@@ -28,3 +28,22 @@ body {
     /*.colorBlack h2 {
         color: white
     }*/
+
+
+@media print{
+    body *{
+        visibility: hidden;
+    }
+    .print-section, .print-section *{
+        visibility: visible;
+    }
+    .card-footer {
+        display: none !important; /* Added !important to ensure it works */
+    }
+    .print-section {
+        position: absolute;
+        left: 0;
+        top: 0;
+        /*width: 100%;*/ /* Added for better printing */
+    }
+}

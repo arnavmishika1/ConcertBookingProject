@@ -20,10 +20,20 @@ namespace ConcertBooking.Repositories.Implementations
 
         public async Task<IEnumerable<int>> GetBookedTickets(int concertId)
         {
-            var bookedTickets = await _context.Tickets.Where(t => t.ConcertId == concertId && t.IsBooked)
+            var bookedTickets = await _context.Tickets
+                .Include(t => t.Booking)
+                .Where(t => t.Booking.ConcertId == concertId && t.IsBooked)
                 .Select(t => t.SeatNumber)
                 .ToListAsync();
             return bookedTickets;
+        }
+
+        public async Task<IEnumerable<Booking>> GetBookings(string userId)
+        {
+            var bookings = await _context.Bookings.Where(x => x.UserId == userId)
+                .Include(y => y.Tickets).Include(y => y.Concert).ToListAsync();
+
+            return bookings;
         }
     }
 }

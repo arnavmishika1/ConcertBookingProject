@@ -1,8 +1,12 @@
+using ConcertBooking.Entities;
 using ConcertBooking.Repositories.Interfaces;
 using ConcertBooking.WebHost.Models;
 using ConcertBooking.WebHost.ViewModels.HomePageViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Threading.Tasks;
 
 namespace ConcertBooking.WebHost.Controllers
@@ -12,14 +16,17 @@ namespace ConcertBooking.WebHost.Controllers
         private readonly ILogger<HomeController> _logger;
         private readonly IConcertRepo _concertRepo;
         private readonly ITicketRepo _ticketRepo;
+        private readonly IBookingRepo _bookingRepo;
 
         public HomeController(ILogger<HomeController> logger,
             IConcertRepo concertRepo,
-            ITicketRepo ticketRepo)
+            ITicketRepo ticketRepo,
+            IBookingRepo bookingRepo)
         {
             _logger = logger;
             _concertRepo = concertRepo;
             _ticketRepo = ticketRepo;
+            _bookingRepo = bookingRepo;
         }
 
         public async Task<IActionResult> Index()
@@ -59,6 +66,7 @@ namespace ConcertBooking.WebHost.Controllers
             return View(vm);
         }
 
+        [Authorize]
         public async Task<IActionResult> AvailableTickets(int id)
         {
             var concert = await _concertRepo.GetById(id);
@@ -80,9 +88,39 @@ namespace ConcertBooking.WebHost.Controllers
             return View(vm);
         }
 
+        [HttpPost]
         public async Task<IActionResult> BookTickets(int ConcertId, List<int> selectedSeats)
         {
-            return View();
+            if(selectedSeats == null || selectedSeats.Count == 0)
+            {
+                ModelState.AddModelError("", "Please select at least one seat to book.");
+                return RedirectToAction("AvailableTickets", new { id = ConcertId });
+            }
+            // Get user user info
+            var claimsIdentity = (ClaimsIdentity)User.Identity;
+
+            // Find a claim
+            // In Cookies authentication, NameIdentifier set as a UserId
+            var claim = claimsIdentity.FindFirst(ClaimTypes.NameIdentifier);
+            var userId = claim.Value;
+
+            var booking = new Booking
+            {
+                ConcertId = ConcertId,
+                BookingDate = DateTime.Now,
+                UserId = userId,
+            };
+            foreach (var seat in selectedSeats)
+            {
+                booking.Tickets.Add(new Ticket
+                {
+                    SeatNumber = seat,
+                    IsBooked = true
+                });
+            }
+            await _bookingRepo.AddBooking(booking);
+
+            return RedirectToAction("Index");
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

@@ -55,6 +55,8 @@ builder.Services.AddScoped<IConcertRepo, ConcertRepo>();
 builder.Services.AddScoped<IUtilityRepo, UtilityRepo>();
 builder.Services.AddScoped<ITicketRepo, TicketRepo>();
 builder.Services.AddScoped<IEmailSender, EmailSender>(); // This is used to send emails for email confirmation and password reset
+builder.Services.AddScoped<IBookingRepo, BookingRepo>();
+
 
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddRazorPages();

@@ -15,9 +15,53 @@ namespace ConcertBooking.WebHost.Controllers
             _venueRepo = venueRepo;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string sortOrder, string filterText, int pageNumber = 1, int pageSize = 2, string searchText = null)
         {
+            //Set sorting view data:
+            ViewData["SortingOrder"] = sortOrder;
+            ViewData["Id_Sort"] = sortOrder == "Id_desc" ? "" : "Id_desc";
+            ViewData["Name_Sort"] = sortOrder == "Name_desc" ? "Name_asc" : "Name_desc";
+
+
             var venues = await _venueRepo.GetAll();
+
+            if(searchText != null)
+            {
+                pageNumber = 1;
+            }
+            else
+            {
+                searchText = filterText;
+            }
+            ViewData["filterData"] = searchText;
+
+            // sorting
+            switch (sortOrder)
+            {
+                case "Id_desc":
+                    venues = venues.OrderByDescending(x => x.Id).ToList();
+                    break;
+                case "Name_desc":
+                    venues = venues.OrderByDescending(x => x.Name).ToList();
+                    break;
+                case "Name_asc":
+                    venues = venues.OrderBy(x => x.Name).ToList();
+                    break;
+                default:
+                    venues = venues.OrderBy(x => x.Id).ToList();
+                    break;
+            }
+
+
+            if(!string.IsNullOrEmpty(searchText))
+            {
+                venues = venues.Where(x => x.Name.Contains(searchText));
+            }
+
+            int totalItems = venues.ToList().Count;
+
+            venues = venues.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
+
             List<VenueViewModel> vm = new List<VenueViewModel>();
             foreach(var venue in venues)
             {
@@ -29,7 +73,19 @@ namespace ConcertBooking.WebHost.Controllers
                     SeatCapacity = venue.SeatCapacity
                 });
             }
-            return View(vm);
+
+            var pvm = new PagedVenueViewModel
+            {
+                Venues = vm,
+                PageInfo = new Utility.PageInfo
+                {
+                    PageNumber = pageNumber,
+                    PageSize = pageSize,
+                    TotalItems = totalItems
+                }
+            };
+
+            return View(pvm);
         }
 
         [HttpGet]

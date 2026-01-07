@@ -20,9 +20,19 @@ namespace ConcertBooking.WebHost.Controllers
             _utilityRepo = utilityRepo;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int pageNumber = 1, int pageSize = 2, string searchText = null)
         {
             var artists = await _artistRepo.GetAll();
+
+            if(!string.IsNullOrEmpty(searchText))
+            {
+                artists = artists.Where(x => x.Name.Contains(searchText));
+            }
+
+            var totalItems = artists.ToList().Count;
+
+            artists = artists.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
+
             List<ArtistViewModel> vm = new List<ArtistViewModel>();
             foreach(var artist in artists)
             {
@@ -34,7 +44,19 @@ namespace ConcertBooking.WebHost.Controllers
                     ImageUrl = artist.ImageUrl,
                 });
             }
-            return View(vm);
+
+            var pvm = new PagedArtistViewModel
+            {
+                Artists = vm,
+                PageInfo = new Utility.PageInfo
+                {
+                    PageNumber = pageNumber,
+                    PageSize = pageSize,
+                    TotalItems = totalItems
+                }
+            };
+
+            return View(pvm);
         }
 
         [HttpGet]
